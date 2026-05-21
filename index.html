@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abdulla Qahhor — Asarlari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0b08;
+      --paper: #161210;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --cream: #f0e6c8;
+      --muted: #7a6a4a;
+      --accent: #8b2e2e;
+      --card-bg: #1a1510;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NOISE */
+    body::after {
+      content:'';
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:999; opacity:.7;
+    }
+
+    /* HEADER */
+    header {
+      text-align:center;
+      padding: 70px 20px 50px;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content:'';
+      position:absolute; top:-80px; left:50%;
+      transform:translateX(-50%);
+      width:700px; height:500px;
+      background:radial-gradient(ellipse, rgba(139,46,46,0.12) 0%, transparent 65%);
+      pointer-events:none;
+    }
+    .badge {
+      display:inline-block;
+      font-size:10px; letter-spacing:4px; text-transform:uppercase;
+      color:var(--gold); border:1px solid rgba(201,168,76,0.35);
+      padding:5px 18px; margin-bottom:24px;
+      opacity:0; animation: up .7s ease forwards .1s;
+    }
+    h1 {
+      font-family:'Playfair Display', serif;
+      font-size: clamp(38px, 7vw, 82px);
+      font-weight:700; line-height:1;
+      opacity:0; animation: up .7s ease forwards .3s;
+    }
+    h1 em {
+      display:block; font-style:italic; font-weight:400;
+      font-size:.52em; color:var(--gold); letter-spacing:3px; margin-top:10px;
+    }
+    .hline {
+      width:70px; height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      margin:24px auto;
+      opacity:0; animation: up .7s ease forwards .5s;
+    }
+    .sub {
+      font-size:13px; letter-spacing:3px; text-transform:uppercase;
+      color:var(--muted);
+      opacity:0; animation: up .7s ease forwards .7s;
+    }
+
+    /* GRID */
+    .grid {
+      max-width:1280px; margin:60px auto 40px;
+      padding:0 28px;
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap:1px;
+      background: rgba(201,168,76,0.06);
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card-bg);
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display:flex; flex-direction:column;
+      opacity:0; animation: up .6s ease forwards;
+      transition: background .3s;
+    }
+    .card:hover { background: #201a12; }
+
+    .card:nth-child(1){animation-delay:.05s}
+    .card:nth-child(2){animation-delay:.12s}
+    .card:nth-child(3){animation-delay:.19s}
+    .card:nth-child(4){animation-delay:.26s}
+    .card:nth-child(5){animation-delay:.33s}
+    .card:nth-child(6){animation-delay:.40s}
+    .card:nth-child(7){animation-delay:.47s}
+    .card:nth-child(8){animation-delay:.54s}
+
+    /* Gold left bar */
+    .card::before {
+      content:''; position:absolute; left:0; top:0;
+      width:3px; height:0; background:var(--gold);
+      transition: height .45s ease;
+    }
+    .card:hover::before { height:100%; }
+
+    /* BOOK COVER area */
+    .cover-wrap {
+      width:100%; padding:32px 32px 20px;
+      display:flex; justify-content:center;
+    }
+    .cover-svg {
+      width:140px; height:196px;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.6));
+      transition: transform .4s ease, filter .4s ease;
+      flex-shrink:0;
+    }
+    .card:hover .cover-svg {
+      transform: translateY(-6px) rotate(-1deg);
+      filter: drop-shadow(0 14px 32px rgba(0,0,0,0.75));
+    }
+
+    /* TEXT area */
+    .card-body { padding:4px 32px 32px; flex:1; display:flex; flex-direction:column; }
+    .card-type {
+      font-size:9px; letter-spacing:3.5px; text-transform:uppercase;
+      color:var(--gold); margin-bottom:10px; opacity:.8;
+    }
+    .card-title {
+      font-family:'Playfair Display', serif;
+      font-size:22px; font-weight:700;
+      color:var(--cream); margin-bottom:4px; line-height:1.2;
+    }
+    .card-year {
+      font-size:12px; color:var(--muted); font-style:italic;
+      font-family:'Playfair Display', serif; margin-bottom:14px;
+    }
+    .card-divider {
+      width:28px; height:1px; background:var(--gold); opacity:.45;
+      margin-bottom:14px; transition: width .4s, opacity .4s;
+    }
+    .card:hover .card-divider { width:55px; opacity:1; }
+    .card-desc {
+      font-size:14.5px; line-height:1.75;
+      color:rgba(240,230,200,0.62);
+    }
+    .read-more {
+      margin-top:18px;
+      font-size:11px; letter-spacing:2px; text-transform:uppercase;
+      color:var(--gold); opacity:0;
+      transition: opacity .3s;
+    }
+    .card:hover .read-more { opacity:1; }
+
+    /* QUOTE */
+    .quote {
+      max-width:720px; margin:50px auto 70px;
+      text-align:center; padding:0 24px;
+    }
+    .quote-line {
+      width:100px; height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+      margin:0 auto 32px;
+    }
+    .quote-text {
+      font-family:'Playfair Display', serif;
+      font-size:clamp(17px,2.5vw,23px);
+      font-style:italic; line-height:1.65; color:var(--cream); opacity:.82;
+    }
+    .quote-attr {
+      margin-top:20px; font-size:11px; letter-spacing:2.5px;
+      text-transform:uppercase; color:var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top:1px solid rgba(201,168,76,0.1);
+      text-align:center; padding:32px 20px;
+    }
+    footer p { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+    footer a { color:var(--gold); text-decoration:none; }
+
+    /* MODAL */
+    .overlay {
+      position:fixed; inset:0;
+      background:rgba(4,2,0,0.92);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+      transition: opacity .3s;
+      padding:20px;
+    }
+    .overlay.on { opacity:1; pointer-events:all; }
+    .modal {
+      background:var(--paper);
+      border:1px solid rgba(201,168,76,0.2);
+      max-width:680px; width:100%;
+      display:flex; gap:0;
+      position:relative;
+      transform:translateY(18px);
+      transition: transform .3s;
+      max-height:90vh; overflow:hidden;
+    }
+    .overlay.on .modal { transform:translateY(0); }
+    .modal-cover {
+      width:160px; flex-shrink:0;
+      background:#120e09;
+      display:flex; align-items:center; justify-content:center;
+      padding:30px 20px;
+    }
+    .modal-cover svg { width:120px; height:168px; }
+    .modal-content {
+      padding:40px 36px;
+      overflow-y:auto; flex:1;
+    }
+    .modal-close {
+      position:absolute; top:16px; right:20px;
+      background:none; border:none;
+      color:var(--muted); font-size:20px; cursor:pointer;
+      transition:color .2s; font-family:serif;
+    }
+    .modal-close:hover { color:var(--gold); }
+    .m-type { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+    .m-title { font-family:'Playfair Display',serif; font-size:30px; color:var(--cream); margin-bottom:4px; }
+    .m-year { font-size:13px; color:var(--muted); font-style:italic; font-family:'Playfair Display',serif; margin-bottom:22px; }
+    .m-line { width:44px; height:1px; background:var(--gold); margin-bottom:20px; }
+    .m-desc { font-size:16px; line-height:1.85; color:rgba(240,230,200,0.8); }
+
+    @keyframes up {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    @media(max-width:600px){
+      .grid { padding:0 8px; }
+      .cover-wrap { padding:24px 24px 16px; }
+      .card-body { padding:4px 24px 24px; }
+      .modal { flex-direction:column; }
+      .modal-cover { width:100%; height:140px; }
+      .modal-cover svg { width:90px; height:126px; }
+      .modal-content { padding:24px; }
+      .m-title { font-size:24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">1907 — 1968</div>
+  <h1>Abdulla Qahhor<em>O'zbek adabiyotining ustozi</em></h1>
+  <div class="hline"></div>
+  <p class="sub">Asarlari &amp; Ta'riflari</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div class="quote">
+  <div class="quote-line"></div>
+  <p class="quote-text">"Men yoshligimda guvoh bo'lganlarimni yozdim. Haqiqatni, faqat haqiqatni yozdim."</p>
+  <p class="quote-attr">— Abdulla Qahhor</p>
+</div>
+
+<footer>
+  <p>Abdulla Qahhor asarlari &nbsp;·&nbsp; <a href="https://ziyouz.uz" target="_blank">ziyouz.uz</a> &nbsp;·&nbsp; Toshkent, O'zbekiston</p>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cover" id="mCover"></div>
+    <div class="modal-content">
+      <div class="m-type" id="mType"></div>
+      <div class="m-title" id="mTitle"></div>
+      <div class="m-year" id="mYear"></div>
+      <div class="m-line"></div>
+      <div class="m-desc" id="mDesc"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// SVG kitob muqovalari — har biri o'ziga xos rang va dizaynda
+const covers = {
+  anor: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#3d1a1a"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9844c" stroke-width="1.5" opacity=".5"/>
+    <rect x="12" y="12" width="116" height="172" fill="none" stroke="#c9844c" stroke-width=".5" opacity=".3"/>
+    <!-- Pomegranate -->
+    <circle cx="70" cy="88" r="30" fill="#8b2020" opacity=".9"/>
+    <circle cx="70" cy="88" r="26" fill="#a02828"/>
+    <ellipse cx="70" cy="62" rx="5" ry="8" fill="#4a2a10"/>
+    <line x1="70" y1="60" x2="70" y2="56" stroke="#6a3a18" stroke-width="2"/>
+    <line x1="68" y1="58" x2="64" y2="54" stroke="#6a3a18" stroke-width="1.5"/>
+    <line x1="72" y1="58" x2="76" y2="54" stroke="#6a3a18" stroke-width="1.5"/>
+    <!-- seeds hint -->
+    <circle cx="62" cy="86" r="2.5" fill="#ff6060" opacity=".6"/>
+    <circle cx="70" cy="82" r="2.5" fill="#ff6060" opacity=".6"/>
+    <circle cx="78" cy="86" r="2.5" fill="#ff6060" opacity=".6"/>
+    <circle cx="66" cy="92" r="2.5" fill="#ff6060" opacity=".6"/>
+    <circle cx="74" cy="92" r="2.5" fill="#ff6060" opacity=".6"/>
+    <text x="70" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#f0d8b0">Anor</text>
+    <text x="70" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#c9844c" letter-spacing="1">A. QAHHOR</text>
+  </svg>`,
+
+  oghriq: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#1a2535"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Theatre masks -->
+    <ellipse cx="52" cy="82" rx="22" ry="26" fill="#e8c96a" opacity=".85"/>
+    <ellipse cx="88" cy="90" rx="22" ry="26" fill="#2a4a6a" opacity=".85" stroke="#c9a84c" stroke-width="1"/>
+    <!-- smile mask -->
+    <ellipse cx="47" cy="78" rx="4" ry="5" fill="#1a2535"/>
+    <ellipse cx="57" cy="78" rx="4" ry="5" fill="#1a2535"/>
+    <path d="M44 88 Q52 96 60 88" stroke="#1a2535" stroke-width="2" fill="none"/>
+    <!-- sad mask -->
+    <ellipse cx="83" cy="86" rx="4" ry="5" fill="#e8c96a"/>
+    <ellipse cx="93" cy="86" rx="4" ry="5" fill="#e8c96a"/>
+    <path d="M80 98 Q88 92 96 98" stroke="#e8c96a" stroke-width="2" fill="none"/>
+    <text x="70" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="bold" fill="#f0d8b0">Og'riq tishlar</text>
+    <text x="70" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">KOMEDIYA · 1954</text>
+    <text x="70" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">A. QAHHOR</text>
+  </svg>`,
+
+  shohi: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#1a1228"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Suzana pattern -->
+    <circle cx="70" cy="80" r="35" fill="none" stroke="#8b4a8b" stroke-width="1.5" opacity=".7"/>
+    <circle cx="70" cy="80" r="25" fill="none" stroke="#c9a84c" stroke-width="1" opacity=".6"/>
+    <!-- flower petals -->
+    <g transform="translate(70,80)">
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#c94a8b" opacity=".8"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#c94a8b" opacity=".8" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#c94a8b" opacity=".8" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#c94a8b" opacity=".8" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#8b4ac9" opacity=".7" transform="rotate(22.5)"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#8b4ac9" opacity=".7" transform="rotate(67.5)"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#8b4ac9" opacity=".7" transform="rotate(112.5)"/>
+      <ellipse cx="0" cy="-18" rx="5" ry="9" fill="#8b4ac9" opacity=".7" transform="rotate(157.5)"/>
+      <circle r="8" fill="#e8c96a" opacity=".9"/>
+      <circle r="4" fill="#c9a84c"/>
+    </g>
+    <text x="70" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#f0d8b0">Shohi so'zana</text>
+    <text x="70" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">KOMEDIYA · 1951</text>
+    <text x="70" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">A. QAHHOR</text>
+  </svg>`,
+
+  qoshchinor: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#0d1a0d"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Fields -->
+    <rect x="0" y="120" width="140" height="76" fill="#1a2e1a" opacity=".8"/>
+    <line x1="0" y1="120" x2="140" y2="120" stroke="#4a8a4a" stroke-width="1" opacity=".6"/>
+    <!-- Lights / stars -->
+    <circle cx="30" cy="55" r="2.5" fill="#e8c96a" opacity=".9"/>
+    <circle cx="55" cy="40" r="3" fill="#e8c96a" opacity=".85"/>
+    <circle cx="85" cy="48" r="2" fill="#e8c96a" opacity=".8"/>
+    <circle cx="110" cy="35" r="3" fill="#e8c96a"/>
+    <circle cx="70" cy="65" r="2" fill="#c9a84c" opacity=".7"/>
+    <circle cx="20" cy="75" r="1.5" fill="#e8c96a" opacity=".6"/>
+    <circle cx="100" cy="70" r="2" fill="#e8c96a" opacity=".7"/>
+    <!-- Rays from lights -->
+    <circle cx="55" cy="40" r="8" fill="#e8c96a" opacity=".07"/>
+    <circle cx="110" cy="35" r="10" fill="#e8c96a" opacity=".07"/>
+    <!-- Trees silhouette -->
+    <polygon points="35,120 42,95 49,120" fill="#2a4a2a"/>
+    <polygon points="88,120 96,88 104,120" fill="#2a4a2a"/>
+    <polygon points="115,120 121,100 127,120" fill="#2a4a2a"/>
+    <text x="70" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" font-weight="bold" fill="#f0d8b0">Qo'shchinor</text>
+    <text x="70" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" font-weight="bold" fill="#f0d8b0">chiroqlari</text>
+    <text x="70" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">ROMAN · 1951</text>
+  </svg>`,
+
+  otmish: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#1a1208"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Open book -->
+    <rect x="25" y="65" width="42" height="56" rx="2" fill="#2a1a08" stroke="#c9844c" stroke-width="1"/>
+    <rect x="73" y="65" width="42" height="56" rx="2" fill="#2a1a08" stroke="#c9844c" stroke-width="1"/>
+    <line x1="67" y1="65" x2="67" y2="121" stroke="#8b6a2a" stroke-width="2"/>
+    <!-- lines on pages -->
+    <line x1="32" y1="78" x2="62" y2="78" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="32" y1="85" x2="62" y2="85" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="32" y1="92" x2="62" y2="92" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="32" y1="99" x2="62" y2="99" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="78" y1="78" x2="108" y2="78" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="78" y1="85" x2="108" y2="85" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="78" y1="92" x2="108" y2="92" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <line x1="78" y1="99" x2="108" y2="99" stroke="#c9a84c" stroke-width=".8" opacity=".4"/>
+    <!-- Vintage ornament -->
+    <path d="M55 56 Q70 48 85 56" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity=".6"/>
+    <circle cx="70" cy="50" r="3" fill="#c9a84c" opacity=".6"/>
+    <text x="70" y="144" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#f0d8b0">O'tmishdan</text>
+    <text x="70" y="156" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#f0d8b0">ertaklar</text>
+    <text x="70" y="172" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">QISSA · 1965</text>
+  </svg>`,
+
+  muhabbat: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#1a0d0d"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Candle -->
+    <rect x="64" y="90" width="12" height="38" rx="2" fill="#e8d8a0" opacity=".9"/>
+    <ellipse cx="70" cy="90" rx="6" ry="3" fill="#c8b870"/>
+    <!-- Flame -->
+    <path d="M70 88 Q64 78 70 68 Q76 78 70 88Z" fill="#e88a20" opacity=".9"/>
+    <path d="M70 86 Q67 79 70 72 Q73 79 70 86Z" fill="#ffd060" opacity=".95"/>
+    <circle cx="70" cy="73" r="2" fill="#fff" opacity=".7"/>
+    <!-- Glow -->
+    <circle cx="70" cy="78" r="18" fill="#e88a20" opacity=".06"/>
+    <circle cx="70" cy="78" r="30" fill="#e88a20" opacity=".03"/>
+    <!-- Wax drips -->
+    <path d="M64 106 Q62 114 64 118" stroke="#e0d090" stroke-width="3" fill="none" opacity=".5"/>
+    <path d="M76 110 Q78 118 76 122" stroke="#e0d090" stroke-width="2.5" fill="none" opacity=".4"/>
+    <!-- Plate -->
+    <ellipse cx="70" cy="128" rx="18" ry="4" fill="#8a7a4a" opacity=".7"/>
+    <text x="70" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#f0d8b0">Muhabbat</text>
+    <text x="70" y="167" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">QISSA · 1968</text>
+    <text x="70" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">A. QAHHOR</text>
+  </svg>`,
+
+  muallim: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#0d1520"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Pen / nib -->
+    <g transform="translate(70,85) rotate(-35)">
+      <rect x="-3" y="-30" width="6" height="40" rx="2" fill="#c9a84c" opacity=".85"/>
+      <polygon points="0,-30 -5,-46 5,-46" fill="#e8c96a" opacity=".9"/>
+      <rect x="-1.5" y="-46" width="3" height="8" rx="1" fill="#8a7a4a"/>
+      <!-- nib split -->
+      <line x1="0" y1="-30" x2="0" y2="-20" stroke="#0d1520" stroke-width="1"/>
+    </g>
+    <!-- Ink drop -->
+    <circle cx="58" cy="102" r="3" fill="#3a5a8a" opacity=".8"/>
+    <!-- Dotted lines like writing -->
+    <line x1="28" y1="118" x2="112" y2="118" stroke="#c9a84c" stroke-width=".8" opacity=".25"/>
+    <line x1="28" y1="124" x2="90" y2="124" stroke="#c9a84c" stroke-width=".8" opacity=".2"/>
+    <text x="70" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#f0d8b0">Adabiyot</text>
+    <text x="70" y="161" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#f0d8b0">muallimi</text>
+    <text x="70" y="177" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">A. QAHHOR</text>
+  </svg>`,
+
+  sarob: `<svg viewBox="0 0 140 196" xmlns="http://www.w3.org/2000/svg">
+    <rect width="140" height="196" fill="#0d1218"/>
+    <rect x="8" y="8" width="124" height="180" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity=".5"/>
+    <!-- Desert horizon -->
+    <rect x="0" y="110" width="140" height="86" fill="#1a1208" opacity=".7"/>
+    <!-- Sun / mirage glow -->
+    <circle cx="70" cy="108" r="35" fill="#e8a820" opacity=".08"/>
+    <circle cx="70" cy="108" r="22" fill="#e8a820" opacity=".1"/>
+    <circle cx="70" cy="108" r="12" fill="#e8a820" opacity=".2"/>
+    <circle cx="70" cy="108" r="5" fill="#ffd060" opacity=".8"/>
+    <!-- Shimmer lines -->
+    <line x1="20" y1="110" x2="120" y2="110" stroke="#e8a820" stroke-width=".8" opacity=".3"/>
+    <line x1="10" y1="114" x2="130" y2="114" stroke="#e8a820" stroke-width=".5" opacity=".15"/>
+    <!-- Mirage reflection -->
+    <circle cx="70" cy="120" r="5" fill="#e8a820" opacity=".08"/>
+    <!-- Stars -->
+    <circle cx="25" cy="45" r="1.5" fill="#e8c96a" opacity=".7"/>
+    <circle cx="95" cy="35" r="2" fill="#e8c96a" opacity=".8"/>
+    <circle cx="115" cy="60" r="1.5" fill="#e8c96a" opacity=".6"/>
+    <circle cx="42" cy="68" r="1" fill="#e8c96a" opacity=".5"/>
+    <text x="70" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#f0d8b0">Sarob</text>
+    <text x="70" y="167" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">ROMAN · 1935</text>
+    <text x="70" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#c9a84c" letter-spacing="1">A. QAHHOR</text>
+  </svg>`
+};
+
+const asarlar = [
+  {
+    key: 'anor',
+    title: 'Anor',
+    type: 'Hikoya',
+    year: '',
+    short: "Oddiy bir anor orqali insonning xasislik va past xarakter tabiatini keskin fosh etadi.",
+    desc: `Abdulla Qahhorning eng mashhur va eng ko'p o'qilgan hikoyalaridan biri. Voqea oddiy — bir kishi qo'shnisiga anor uzatadi, lekin shu kichkina harakat orqasi ko'p narsani ochib beradi. Qahhor insonning xasisligi, ko'rolmaslik va ichki qarama-qarshiliklarini shunchaki bir mevaning tasviri orqali butun psixologik chuqurligida ko'rsata oladi. Hikoya necha marta o'qisangiz ham yangicha ma'no kasb etadi, chunki har bir detalda yana bir qatlam yashiringan. Shu qisqaligida katta adabiyot — bu Qahhor mahoratining mohiyati. O'quvchi voqeani o'qib tugatar, ammo undagi savol uzoq vaqt miyada aylanib yuraveradi: odamning tabiatini o'zgartirish mumkinmi? Maktab dasturining doimiy qismiga aylangan bu hikoya avloddan avlodga o'tib kelmoqda.`
+  },
+  {
+    key: 'oghriq',
+    title: "Og'riq tishlar",
+    type: 'Komediya',
+    year: '1954',
+    short: "To'rt pardali hajviy pyesa. Jamiyatdagi yashirin illatlarni kulgi orqali fosh etadi.",
+    desc: `To'rt pardali hajviy komediya pyesa bo'lib, o'zbek sahna san'atining durdonalaridan hisoblanadi. O'quvchi qiz Nasiba, uning onasi Rohila va atrofidagi turli xil odamlar — mansabdorlar, ta'magirlar, ikki yuzlamachi kishilar — barchasi bir butun hajviy manzara hosil qiladi. Pyesaning nomi o'zi allaqachon kuchli metafora: og'riq tish insonni qiynaydi, lekin uni sug'urishga qo'rqasiz — jamiyatdagi illatlar ham xuddi shunday. Qahhor bu asarda faqat kulish uchun emas, balki tomoshabin o'zini ko'rishi, o'ylashi uchun yozgan. Har bir sahna aniq hayotiy vaziyatdan olingan, shu bois pyesa sahnalanganda odamlar o'zini ham, qo'shnisini ham ko'radi. Stalin mukofoti sohibi bo'lgan yozuvchining bu asari o'sha davrning siyosiy bosimiga qaramay, haqiqatni aytishdan qo'rqmagan.`
+  },
+  {
+    key: 'shohi',
+    title: "Shohi so'zana",
+    type: 'Komediya',
+    year: '1951',
+    short: "Yangi yerlarni o'zlashtirish fonida kechgan hayot haqida pyesa. Hajv va psixologiyaning uyg'unligi.",
+    desc: `"Shohi so'zana" — Abdulla Qahhor qo'ri va bo'z yerlarni o'zlashtirish mavzuida yozgan komediyasi bo'lib, o'zbek dramaturgiyasining eng pishiq asarlaridan biri sanaladi. Sarlavha ko'zni qamashtiradigan ipak suzana — hashamatli narsa — bilan odatiy turmushni qiyoslaydi. Biroq asarning asosiy kuchi siyosiy mavzuda emas, u tomonlama insoniy munosabatlarda — g'urur, muhabbat, aldanish va ishonchda. Qahhor har bir qahramonni qog'ozdan emas, hayotdan olgan: ularning gapi, xarakteri, ziddiyatlari — hammasi tanish va ishonchli. Pyesada hajv va lirika, keskin tanqid va yumshoq iliq munosabat bir-biriga uyg'un qorishib ketgan. Sahna san'atimiz bu asarni yillar davomida saqlab kelgan, chunki unda aytilganlar hech qachon eskirmaydi.`
+  },
+  {
+    key: 'qoshchinor',
+    title: "Qo'shchinor chiroqlari",
+    type: 'Roman',
+    year: '1951',
+    short: "Kolxozlashtirish davridagi qishloq hayotini tasvirlaydi. Dehqon odamlarning haqiqiy taqdiri.",
+    desc: `Abdulla Qahhorning eng yirik proza asarlaridan biri. Roman avvaliga "Qo'shchinor" nomi bilan 1949-yilda chop etilgan, biroq davr siyosatiga mos kelmaydigan sahifalar borligini bahona qilib, kuchli tanqidga uchragan. Yozuvchi asarni qayta ishlashga majbur bo'lgan — bu fakt o'z-o'zicha Sovet davridagi ijod qiyinchiliklaridan darak beradi. Kolxozlashtirish fonida kechgan qishloq hayoti, oddiy dehqon odamlarining sevinchi va qayg'usi, umidi va umidsizligi — barchasi jonli va hamdard qalam bilan chizilgan. Qahhor bu romanda hukumat aytgan bayramona gaplarni takrorlamagan, u odamlarni ko'rsatgan — ularning ichki dunyosini, ziddiyatlarini, hayot haqidagi oddiy orzularini. O'zbek romanchiligi tarixida muhim o'rin egallagan bu asar hali ham o'quvchini befarq qoldirmaydi.`
+  },
+  {
+    key: 'otmish',
+    title: "O'tmishdan ertaklar",
+    type: 'Qissa',
+    year: '1965',
+    short: "Yozuvchining o'z bolaligini eslatadigan avtobiografik asar. Ertak deyilsa-da, haqiqat achchiq.",
+    desc: `Qahhorning o'z so'zlari bilan: "Men yoshligimda guvoh bo'lganlarimni yozdim. Haqiqatni, faqat haqiqatni yozdim." — bu ibora ushbu qissaning kaliti. Nomida "ertak" so'zi bor, ammo ichida qashshoqlik, eski maktab, nochor turmush, kishi zulmiga toqat qilgan oddiy odamlar bor. Qahhor o'z bolaligi haqida yozar ekan, na sentimentallik bor, na oshirib-toshirib ko'rsatish — faqat aniq, qattiq haqiqat. Qissa o'zbek nasrida avtobiografik uslubning eng zo'r namunasi sifatida tan olingan. Har bir epizod alohida hikoya sifatida ham o'qilishi mumkin, shu bois asarni kitob sifatida ham, alohida-alohida ham zavq bilan o'qish mumkin. Abdulla Qahhorni va u yashagan davrni tushunmoqchi bo'lsangiz, bu qissadan boshlaganingiz ma'qul.`
+  },
+  {
+    key: 'muhabbat',
+    title: 'Muhabbat',
+    type: 'Qissa (tugallanmagan)',
+    year: '1968',
+    short: "Qahhorning oxirgi asarlaridan. Sevgi haqida, ammo hayotiy va murakkab — o'lim tugallashiga yo'l qo'ymagan.",
+    desc: `Abdulla Qahhor bu qissani umrining so'nggi oylarida yozgan va 1968-yil mayida Moskvada vafot etganda asar tugallanmay qolgan. Shunga qaramay, mavjud sahifalar o'zbek adabiyotining eng ta'sirchan parchalaridan biriga kiradi. Bu yerda sevgi — romanlardagi kabi baland-baland so'zlar bilan emas, balki oddiy hayot tafsilotlari, jimjitkina lahzalar, aytilmagan gapdagi og'irlik bilan ifodalangan. Qahhorning muhabbati sentimentallikdan yiroq: u murakkab, ba'zan azobli, ba'zan go'zal — xuddi hayotning o'zi kabi. Tugallanmagan asar tugallangan asardan ko'ra ko'proq narsani aytayotgandek tuyuladi — chunki hayot ham doim to'liq tugallanmaydi. O'quvchi so'nggi sahifadan keyin uzoq vaqt o'ylaydi: u nima yozmoqchi edi?`
+  },
+  {
+    key: 'muallim',
+    title: 'Adabiyot muallimi',
+    type: 'Hikoya',
+    year: '',
+    short: "Maktab muhitidagi mas'uliyatsiz muallim orqali ta'lim tizimidagi yolg'onni fosh etadi.",
+    desc: `Abdulla Qahhorning hajviy hikoyalari ichida bu asar alohida o'rin tutadi, chunki mavzusi — ta'lim va muallim — hammaga yaqin. Hikoya qahramoni tashqi ko'rinishda hurmatli, nutqi chiroyli, lekin aslida o'z ishiga befarq muallim. Qahhor uni hech qachon bevosita qoralamaydi — faqat ko'rsatadi, va bu ko'rsatish o'tkir taqrizdan ko'ra kuchliroq ishlaydi. O'quvchi o'qib borar ekan, avval kuladi, keyin xayol surib qoladi: bunday odamlar qanchadan-qancha yosh avlodga ta'sir qilganini o'ylaydi. Asar o'zbek ta'lim tizimidagi muammolarni sovet davrida qo'rqmasdan tanqid qilgan — bu o'sha vaqt uchun katta jasorat edi. Qisqa, lekin ichi to'la bu hikoya bugungi kunda ham o'zining dolzarbligini yo'qotmagan.`
+  },
+  {
+    key: 'sarob',
+    title: 'Sarob',
+    type: 'Roman',
+    year: '1935',
+    short: "Qahhorga buyuk shuhrat keltirgan birinchi romani. Ziyoli yoshning orzulari va haqiqat o'rtasidagi fojiali jarlik.",
+    desc: `Abdulla Qahhor bu romanini 23 yoshida yoza boshlab, 1934-yilda tamomlab, 1935-yilda nashr ettirgan — bu ulkan adabiy yutuq edi. "Sarob" o'zbek adabiyotining ilk mukammal psixologik romani sifatida tan olingan. Bosh qahramon Saidiyning hayoti orqali 1920-30-yillardagi murakkab ijtimoiy-siyosiy vaziyat, milliy ziyoli yoshlarning g'oyaviy adashishi, orzular va haqiqat o'rtasidagi fojiali tafovut tasvirlangan. "Sarob" so'zi — cho'lda ko'rinadigan aldamchi suv ko'rinishi — romanning markaziy metaforasi: baxt, erkinlik, o'z-o'zini topish haqidagi tasavvurlar ham sarob bo'lib chiqadi. Roman yozilganidan beri adabiyotshunoslar uni tahlil qilishda to'xtamagan. Pushkin, Tolstoy, Chexovni o'zbek tiliga tarjima qilgan Qahhor bu asarda ulardan o'rgangan narsasini o'zbekona ruhga singdirgan.`
+  }
+];
+
+const grid = document.getElementById('grid');
+
+asarlar.forEach(a => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="cover-wrap">
+      ${covers[a.key]}
+    </div>
+    <div class="card-body">
+      <div class="card-type">${a.type}</div>
+      <div class="card-title">${a.title}</div>
+      ${a.year ? `<div class="card-year">${a.year}-yil</div>` : '<div class="card-year">&nbsp;</div>'}
+      <div class="card-divider"></div>
+      <div class="card-desc">${a.short}</div>
+      <div class="read-more">Batafsil o'qish →</div>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(a));
+  grid.appendChild(card);
+});
+
+function openModal(a) {
+  document.getElementById('mType').textContent = a.type;
+  document.getElementById('mTitle').textContent = a.title;
+  document.getElementById('mYear').textContent = a.year ? a.year + '-yil' : '';
+  document.getElementById('mDesc').textContent = a.desc;
+  document.getElementById('mCover').innerHTML = covers[a.key];
+  document.getElementById('overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function closeOverlay(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
